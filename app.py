@@ -98,9 +98,9 @@ def img(name):
 
 projects = [
     dict(
-        name="Social Listening e Copywriting para Redes Sociais",
-        desc="Teste seletivo em que criei 15 tags para classificar interações, analisei sentimentos, priorizei atendimentos e desenvolvi conteúdos para três marcas fictícias.",
-        tech=["Social Listening", "SAC 2.0", "Copywriting"],
+        name="Social Listening & Copywriting",
+        desc="Projeto de Social Listening e SAC 2.0 envolvendo estruturação de taxonomia de tags, classificação de interações e análise de riscos reputacionais. Produzi copies para três marcas de diferentes segmentos, alinhadas ao posicionamento de cada uma. O projeto resultou na minha contratação como Community Manager na Rima Comunicação.",
+        tech=["Social Listening", "Análise de Dados", "SAC 2.0", "Copywriting"],
         cat="comunicacao",
         image="social-listening.svg",
         url="https://github.com/Jucastilla/social-listening-copywriting",
