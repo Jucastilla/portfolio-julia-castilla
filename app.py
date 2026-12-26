@@ -1286,12 +1286,9 @@ body {
   <div class="hero-copy">
 
     <h1>
-      Transformando<br>
-      <span class="hero-line">
-        dados em
-        <span class="highlight">estratégias</span>
-      </span>
-      <br>para o seu negócio.
+      <span class="hero-line">Um olhar <span class="highlight">analítico</span></span><br>
+      para criar, comunicar<br>
+      e gerar resultados.
     </h1>
 
     <a class="primary" href="#servicos">
