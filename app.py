@@ -164,38 +164,38 @@ projects = [
 ]
 
 # ==========================================
-# SERVIÇOS
+# ÁREAS DE ATUAÇÃO
 # ==========================================
 
 services = [
     (
         "🛒",
-        "Análise de Vendas",
-        "Análise de faturamento, ticket médio, produtos mais vendidos e sazonalidade para identificar padrões de consumo, avaliar o desempenho comercial e orientar decisões estratégicas de vendas.",
+        "Data Analytics & Business Intelligence",
+        "Análise, tratamento e visualização de dados, desenvolvimento de dashboards e acompanhamento de indicadores para identificar padrões, oportunidades e apoiar decisões de negócio.",
         "blue",
     ),
     (
         "▣",
-        "Análise de Sites e E-commerce",
-        "Análise de tráfego, navegação e comportamento dos visitantes para identificar obstáculos na jornada de compra e oportunidades de melhoria na experiência do usuário e na conversão.",
+        "Marketing Analytics",
+        "Análise de performance de canais digitais, campanhas, sites e e-commerce, considerando métricas de desempenho, comportamento do consumidor e oportunidades de otimização.",
         "purple",
     ),
     (
         "◎",
-        "Análise de Redes Sociais",
-        "Avaliação de métricas de alcance, engajamento e desempenho de conteúdos para identificar oportunidades de melhoria e orientar estratégias que fortaleçam a presença digital da marca.",
+        "Social Listening & Consumer Insights",
+        "Monitoramento de marcas, análise de sentimento, identificação de tendências e estudo do comportamento do consumidor para orientar estratégias de comunicação e posicionamento de marca.",
         "blue",
     ),
     (
         "▦",
-        "Estratégia de Social Media",
-        "Planejamento de conteúdo para redes sociais com foco em objetivos, público-alvo e posicionamento de marca, fortalecendo a comunicação digital.",
+        "Estratégia Digital & Community Management",
+        "Planejamento estratégico de redes sociais, gestão de comunidades digitais, SAC 2.0 e desenvolvimento de estratégias de relacionamento e engajamento com o público.",
         "purple",
     ),
     (
         "✎",
-        "Produção de Conteúdo Digital",
-        "Criação de conteúdos para redes sociais com técnicas de copywriting, alinhando linguagem, identidade da marca e interesses do público para comunicar mensagens relevantes e estimular o engajamento.",
+        "Copywriting & Produção de Conteúdo",
+        "Desenvolvimento de textos e conteúdos para canais digitais, aplicando técnicas de copywriting, storytelling e SEO, alinhadas à identidade, ao tom de voz e aos objetivos de cada marca.",
         "blue",
     ),
 ]
@@ -589,7 +589,7 @@ section {
 }
 
 /* ==========================================
-   SERVIÇOS
+   ÁREAS DE ATUAÇÃO
 ========================================== */
 
 .services {
@@ -651,6 +651,8 @@ section {
 }
 
 .service-card h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   font-size: 19px;
   margin: 22px 0 15px;
 }
@@ -868,8 +870,12 @@ section {
     font-size: 27px;
   }
 
+  .nav-wrap {
+    gap: 12px;
+  }
+
   .menu {
-    gap: 17px;
+    gap: clamp(10px, 1.5vw, 17px);
   }
 
   .menu a {
@@ -1054,6 +1060,9 @@ section {
   }
 
   .hero .primary {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
     font-size: 15px;
     padding: 15px 18px;
   }
@@ -1091,7 +1100,7 @@ section {
   }
 
   .service-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .service-card {
@@ -1251,7 +1260,7 @@ body {
     <nav class="menu" id="menu">
       <a href="#inicio" class="active">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#servicos">Serviços</a>
+      <a href="#servicos">Áreas de atuação</a>
       <a href="#projetos">Projetos</a>
     </nav>
 
@@ -1292,7 +1301,7 @@ body {
     </h1>
 
     <a class="primary" href="#servicos">
-      Conheça meus serviços →
+      Conheça minha atuação →
     </a>
 
     <div class="social">
@@ -1390,7 +1399,7 @@ body {
 </section>
 
 <!-- ==========================================
-     SERVIÇOS
+     ÁREAS DE ATUAÇÃO
 ========================================== -->
 
 <section class="services" id="servicos">
@@ -1399,7 +1408,7 @@ body {
 
     <div class="section-heading">
       <h2 class="about-heading">
-        <span>Meus serviços</span>
+        <span>Áreas de atuação</span>
       </h2>
     </div>
 
