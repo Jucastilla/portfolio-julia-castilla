@@ -69,6 +69,22 @@ html, body,
 
 
 def img(name):
+    if name == "social-listening.svg":
+        cover = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400">
+        <defs>
+        <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#312458"/><stop offset="1" stop-color="#5388ad"/></linearGradient>
+        <linearGradient id="b" x2="0" y2="1"><stop stop-color="#f8f5ff"/><stop offset="1" stop-color="#c8b7ee"/></linearGradient>
+        </defs>
+        <rect width="800" height="400" fill="url(#bg)"/>
+        <g fill="none" stroke="#dfedff" opacity=".2" stroke-width="2">
+        <circle cx="400" cy="200" r="198"/><circle cx="400" cy="200" r="236"/><circle cx="400" cy="200" r="280"/></g>
+        <g transform="rotate(-7 350 175)">
+        <path fill="url(#b)" d="M260 83h152q40 0 40 40v72q0 40-40 40h-95l-54 38v-38q-42 0-42-40v-72q0-40 39-40"/>
+        <path stroke="#584581" stroke-width="13" stroke-linecap="round" d="M264 160h1m23-15v30m23-49v68m23-54v40m23-66v92m23-71v50m23-31v12"/></g>
+        <g transform="rotate(7 486 249)">
+        <path fill="#93d8ef" d="M432 180h110q38 0 38 38v43q0 33-33 33v34l-47-34h-68q-38 0-38-38v-38q0-38 38-38"/>
+        <g fill="#334672"><circle cx="448" cy="237" r="10"/><circle cx="487" cy="237" r="10"/><circle cx="526" cy="237" r="10"/></g></g></svg>"""
+        return "data:image/svg+xml;base64," + base64.b64encode(cover.encode()).decode()
     data = (ASSETS / name).read_bytes()
     return (
         "data:image/jpeg;base64,"
@@ -81,6 +97,14 @@ def img(name):
 # ==========================================
 
 projects = [
+    dict(
+        name="Social Listening e Copywriting para Redes Sociais",
+        desc="Teste seletivo em que criei 15 tags para classificar interações, analisei sentimentos, priorizei atendimentos e desenvolvi conteúdos para três marcas fictícias.",
+        tech=["Social Listening", "SAC 2.0", "Copywriting"],
+        cat="comunicacao",
+        image="social-listening.svg",
+        url="https://github.com/Jucastilla/social-listening-copywriting",
+    ),
     dict(
         name="Projeto Nossa Entrega",
         desc="Análise de dados de uma iniciativa voluntária de apoio a pessoas em situação de rua, identificando padrões de participação dos voluntários e da logística de transportes, com resultados apresentados em dashboard interativo.",
@@ -163,7 +187,7 @@ projects = [
     ),
 ]
 
-# Filtros por objetivo principal. Use cat="comunicacao" no futuro teste.
+# Filtros por objetivo principal.
 categories = {
     "marketing": "Marketing & E-commerce",
     "comunicacao": "Comunicação & Estratégia",
@@ -1477,11 +1501,6 @@ body {
 
     </div>
 
-    <p id="projectEmpty" role="status" hidden
-       style="text-align:center;color:#4F4073;margin:24px auto">
-      Em breve, projetos de Comunicação &amp; Estratégia.
-    </p>
-
     <div class="project-grid" id="projectGrid">
       __PROJECTS__
     </div>
@@ -1608,10 +1627,6 @@ document.querySelectorAll(".filter").forEach(button => {
 
     const selected = button.dataset.filter;
     const cards = document.querySelectorAll(".project-card");
-    document.getElementById("projectEmpty").hidden =
-      selected === "all" || Array.from(cards).some(card => card.dataset.category === selected);
-
-
     cards.forEach(card => {
       card.classList.toggle(
         "hidden",
