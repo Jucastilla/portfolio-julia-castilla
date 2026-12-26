@@ -85,7 +85,7 @@ projects = [
         name="Projeto Nossa Entrega",
         desc="Análise de dados de uma iniciativa voluntária de apoio a pessoas em situação de rua, identificando padrões de participação dos voluntários e da logística de transportes, com resultados apresentados em dashboard interativo.",
         tech=["Python", "Pandas", "Plotly", "Streamlit"],
-        cat="outras",
+        cat="dados",
         image="nossa-entrega.jpg",
         url="https://github.com/Jucastilla/projeto-nossa-entrega",
     ),
@@ -101,7 +101,7 @@ projects = [
         name="London Crime Analysis",
         desc="Estudo de 6 milhões de crimes em Londres para identificar áreas prioritárias e apresentar recomendações em um dashboard Power BI.",
         tech=["Python", "SQL", "BigQuery", "Power BI"],
-        cat="outras",
+        cat="dados",
         image="london.jpg",
         url="https://github.com/Jucastilla/london-crime-analysis",
     ),
@@ -109,7 +109,7 @@ projects = [
         name="Análise de Dados da COVID-19",
         desc="Automação de consultas e tratamento de dados da COVID-19 com Python e BigQuery, gerando bases validadas em CSV e Parquet.",
         tech=["Python", "SQL", "BigQuery"],
-        cat="outras",
+        cat="dados",
         image="covid.jpg",
         url="https://github.com/Jucastilla/projeto-covid-bigquery",
     ),
@@ -133,7 +133,7 @@ projects = [
         name="Análise Estratégica de Vendas",
         desc="Integração de seis bases comerciais no Power BI para analisar receita, custos, lucro e desempenho de vendas por produtos, regiões e representantes.",
         tech=["Power BI", "Power Query", "DAX"],
-        cat="negocios",
+        cat="dados",
         image="vendas.jpg",
         url="https://github.com/Jucastilla/analise-vendas-powerbi",
     ),
@@ -149,7 +149,7 @@ projects = [
         name="Análise de Dados de Restaurante",
         desc="Criação de banco de dados relacional para simular a gestão de um restaurante, com consultas SQL e indicadores de pedidos, clientes e produtos.",
         tech=["MySQL", "SQL"],
-        cat="negocios",
+        cat="dados",
         image="restaurante.jpg",
         url="https://github.com/Jucastilla/analise-dados-restaurante-sql",
     ),
@@ -157,11 +157,29 @@ projects = [
         name="Calculadora em Python e Linux",
         desc="Desenvolvimento de calculadoras em Python e Bash, com operações matemáticas, repetição de cálculos e tratamento de erros no terminal Linux.",
         tech=["Python", "Shell Script", "Linux"],
-        cat="outras",
+        cat="dados",
         image="calculadora.jpg",
         url="https://github.com/Jucastilla/calculadora-python-linux",
     ),
 ]
+
+# Filtros por objetivo principal. Use cat="comunicacao" no futuro teste.
+categories = {
+    "marketing": "Marketing & E-commerce",
+    "comunicacao": "Comunicação & Estratégia",
+    "dados": "Dados & BI",
+}
+active_categories = {project["cat"] for project in projects}
+filter_html = (
+    '<button type="button" class="filter active" data-filter="all" '
+    f'aria-pressed="true">Todos ({len(projects)})</button>'
+)
+for key, label in categories.items():
+    if key in active_categories:
+        filter_html += (
+            f'<button type="button" class="filter" data-filter="{key}" '
+            f'aria-pressed="false">{escape(label)}</button>'
+        )
 
 # ==========================================
 # ÁREAS DE ATUAÇÃO
@@ -691,6 +709,26 @@ section {
   font-size: 18px;
 }
 
+@media (max-width: 1000px) {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter {
+    min-width: 0;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .filter:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 370px) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .filter.active {
   background: linear-gradient(
     105deg,
@@ -1169,7 +1207,7 @@ section {
   }
 
   .filter {
-    flex: 1 1 calc(50% - 8px);
+    padding-inline: 8px;
   }
 
   .service-card {
@@ -1437,25 +1475,7 @@ body {
          role="group"
          aria-label="Filtrar projetos">
 
-      <button class="filter active"
-              data-filter="all">
-        Todos (10)
-      </button>
-
-      <button class="filter"
-              data-filter="marketing">
-        Marketing &amp; E-commerce
-      </button>
-
-      <button class="filter"
-              data-filter="negocios">
-        Negócios &amp; BI
-      </button>
-
-      <button class="filter"
-              data-filter="outras">
-        Outras Análises
-      </button>
+      __FILTERS__
 
     </div>
 
@@ -1577,9 +1597,11 @@ document.querySelectorAll(".filter").forEach(button => {
 
     document.querySelectorAll(".filter").forEach(item => {
       item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
     });
 
     button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
 
     const selected = button.dataset.filter;
 
@@ -1647,6 +1669,7 @@ html = (
     .replace("__HERO__", img("hero.jpg"))
     .replace("__ABOUT__", img("sobre.jpg"))
     .replace("__SERVICES__", service_html)
+    .replace("__FILTERS__", filter_html)
     .replace("__PROJECTS__", project_html)
 )
 
