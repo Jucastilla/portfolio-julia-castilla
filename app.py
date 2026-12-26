@@ -169,17 +169,15 @@ categories = {
     "comunicacao": "Comunicação & Estratégia",
     "dados": "Dados & BI",
 }
-active_categories = {project["cat"] for project in projects}
 filter_html = (
     '<button type="button" class="filter active" data-filter="all" '
     f'aria-pressed="true">Todos ({len(projects)})</button>'
 )
 for key, label in categories.items():
-    if key in active_categories:
-        filter_html += (
-            f'<button type="button" class="filter" data-filter="{key}" '
-            f'aria-pressed="false">{escape(label)}</button>'
-        )
+    filter_html += (
+        f'<button type="button" class="filter" data-filter="{key}" '
+        f'aria-pressed="false">{escape(label)}</button>'
+    )
 
 # ==========================================
 # ÁREAS DE ATUAÇÃO
@@ -1479,6 +1477,11 @@ body {
 
     </div>
 
+    <p id="projectEmpty" role="status" hidden
+       style="text-align:center;color:#4F4073;margin:24px auto">
+      Em breve, projetos de Comunicação &amp; Estratégia.
+    </p>
+
     <div class="project-grid" id="projectGrid">
       __PROJECTS__
     </div>
@@ -1604,8 +1607,12 @@ document.querySelectorAll(".filter").forEach(button => {
     button.setAttribute("aria-pressed", "true");
 
     const selected = button.dataset.filter;
+    const cards = document.querySelectorAll(".project-card");
+    document.getElementById("projectEmpty").hidden =
+      selected === "all" || Array.from(cards).some(card => card.dataset.category === selected);
 
-    document.querySelectorAll(".project-card").forEach(card => {
+
+    cards.forEach(card => {
       card.classList.toggle(
         "hidden",
         selected !== "all" &&
