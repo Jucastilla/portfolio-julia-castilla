@@ -544,7 +544,7 @@ section {
 
 .about-layout {
   display: grid;
-  grid-template-columns: 48% 52%;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
   gap: 64px;
   align-items: center;
 }
@@ -897,7 +897,7 @@ section {
   }
 
   .about-layout {
-    grid-template-columns: 44% 56%;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
     gap: 22px;
   }
 
@@ -1351,39 +1351,37 @@ body {
       </h2>
 
       <p>
-        Sou Júlia Castilla, Analista de Dados, graduada em
-        Marketing Digital pela Universidade Estácio de Sá,
-        com formação profissional em Análise de Dados e
-        Social Media Manager pela EBAC.
+        Sou Júlia Castilla, graduada em Marketing Digital pela Universidade
+        Estácio de Sá, com formação profissional em Análise de Dados e Social
+        Media Manager pela EBAC. Minha trajetória conecta comunicação,
+        criatividade e pensamento analítico, com foco em compreender
+        comportamentos, identificar oportunidades e desenvolver estratégias
+        orientadas por dados.
       </p>
 
       <p>
-        Minha experiência em Marketing Digital, especialmente
-        com SEO, Social Media e análise de indicadores de
-        desempenho, ampliou meu interesse pelo uso estratégico
-        dos dados. O contato com métricas, comportamento do
-        público e avaliação de resultados contribuiu para o
-        desenvolvimento de uma visão analítica, que aprofundei
-        por meio da formação em Análise de Dados.
+        Atualmente, atuo como Community Manager na Rima Comunicação, onde
+        utilizo Social Listening, análise de sentimento e indicadores de
+        desempenho para compreender a percepção das marcas e o comportamento do
+        consumidor. A partir dessas análises, desenvolvo recomendações
+        estratégicas, planejamento editorial e conteúdos alinhados aos
+        interesses do público e aos objetivos de comunicação.
       </p>
 
       <p>
-        Desenvolvi competências em SQL, Python, Power BI,
-        Google BigQuery e Looker Studio, aplicadas à preparação,
-        integração, validação e visualização de dados.
-        Em projetos práticos, analisei bases com aproximadamente
-        6 milhões de ocorrências criminais e 49 milhões de
-        registros de engajamento, além de consolidar 164
-        arquivos CSV para estudar o mercado publicitário
-        audiovisual brasileiro.
+        Minha experiência técnica envolve SQL, Python, Power BI, BigQuery e
+        Looker Studio. Em projetos práticos, analisei aproximadamente 6 milhões
+        de ocorrências criminais em Londres e 49 milhões de registros do Hacker
+        News, além de consolidar 164 arquivos CSV para investigar o mercado
+        publicitário audiovisual brasileiro.
       </p>
 
       <p>
-        Hoje, reúno conhecimentos técnicos em Análise de Dados
-        e experiência em Marketing Digital para identificar
-        padrões, desenvolver indicadores e dashboards e
-        transformar informações em análises que apoiem
-        decisões estratégicas.
+        Também atuo como Analista de Dados voluntária no Projeto Nossa Entrega,
+        identificando padrões de participação e logística por meio de análises e
+        dashboards interativos. Integro ainda ferramentas de inteligência
+        artificial às minhas atividades de pesquisa, análise de mercado e
+        desenvolvimento de estratégias de comunicação.
       </p>
 
     </div>
